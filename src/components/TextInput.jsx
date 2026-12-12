@@ -47,7 +47,7 @@ export default function TextInput({ onAnalyse, label = 'Document', compact = fal
       borderRadius: 10,
       overflow: 'hidden',
       transition: 'border-color 0.2s',
-      boxShadow: dragging ? `0 0 20px ${C.amberGlow}` : 'none',
+      boxShadow: 'none',
     }}
       onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
       onDragLeave={() => setDragging(false)}
@@ -66,7 +66,7 @@ export default function TextInput({ onAnalyse, label = 'Document', compact = fal
               fontFamily: F.body, fontSize: 10, color: C.cyan,
               background: C.cyanDim + '22', borderRadius: 4, padding: '2px 8px',
             }}>
-              📄 {fileName}
+              {fileName}
             </span>
           )}
           {wordCount > 0 && (
@@ -142,7 +142,7 @@ export default function TextInput({ onAnalyse, label = 'Document', compact = fal
             cursor: wordCount >= 5 ? 'pointer' : 'not-allowed',
             fontWeight: 'bold', letterSpacing: 0.5,
             transition: 'all 0.2s',
-            boxShadow: wordCount >= 5 ? `0 0 12px ${C.amberGlow}` : 'none',
+            boxShadow: 'none',
           }}
         >
           Analyse →

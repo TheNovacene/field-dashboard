@@ -47,7 +47,7 @@ export default function IntroPanel() {
       <div style={{ padding: '20px 26px', display: 'flex', gap: 20, alignItems: 'flex-start' }}>
         <div style={{
           width: 4, flexShrink: 0, alignSelf: 'stretch',
-          background: `linear-gradient(to bottom, ${C.amber}, ${C.purple})`,
+          background: C.amber,
           borderRadius: 2,
         }} />
         <div style={{ flex: 1 }}>
@@ -57,7 +57,16 @@ export default function IntroPanel() {
           <div style={{ fontFamily: F.label, fontSize: 14, color: C.textMuted, lineHeight: 1.7 }}>
             Paste any text — a conversation, a document, an interview transcript, a policy draft — and Field
             analyses it across four relational dimensions: the energy it carries, the coherence of its language,
-            the quality of its connection, and the impact it is likely to leave behind.
+            the cost of meaning crossing between people, and the impact it is likely to leave behind.
+          </div>
+          <div style={{
+            marginTop: 12, background: C.amberGlow, borderRadius: 8, padding: '10px 14px',
+            fontFamily: F.body, fontSize: 12, color: C.text, lineHeight: 1.6,
+          }}>
+            <strong>Early prototype.</strong> The scores count words; they cannot read meaning. They show the
+            direction of a conversation's connection, not a verdict on it. <strong>Your text stays in this
+            browser:</strong> nothing is sent anywhere, speaker names are hidden by default, and the only thing
+            you can download is a signature with no words and no names in it.
           </div>
           <button
             onClick={() => setOpen(o => !o)}

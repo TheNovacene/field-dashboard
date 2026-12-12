@@ -20,7 +20,6 @@ function MetricRow({ metric, valueA, valueB, shownA, shownB, labelA, labelB }) {
             <div key={lbl} style={{ textAlign: 'center' }}>
               <div style={{
                 fontFamily: F.display, fontSize: 22, color: col,
-                textShadow: `0 0 12px ${col}55`,
               }}>
                 {v.toFixed(2)}
               </div>
@@ -32,12 +31,12 @@ function MetricRow({ metric, valueA, valueB, shownA, shownB, labelA, labelB }) {
       <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
         <div style={{
           flex: valueA, height: 4, background: C.blue, borderRadius: 2,
-          boxShadow: `0 0 5px ${C.blue}55`, transition: 'flex 0.8s',
+          boxShadow: 'none', transition: 'flex 0.8s',
         }} />
         <div style={{ width: 5, height: 5, borderRadius: '50%', background: C.borderLight, flexShrink: 0 }} />
         <div style={{
           flex: valueB, height: 4, background: C.red, borderRadius: 2,
-          boxShadow: `0 0 5px ${C.red}55`, transition: 'flex 0.8s',
+          boxShadow: 'none', transition: 'flex 0.8s',
         }} />
       </div>
     </div>
@@ -95,7 +94,7 @@ export default function ComparisonTab() {
               <div key={i} style={{
                 width: 10, height: 10, borderRadius: '50%',
                 background: r ? C.amber : C.border,
-                boxShadow: r ? `0 0 8px ${C.amber}` : 'none',
+                boxShadow: 'none',
                 transition: 'all 0.3s',
               }} />
             ))}
@@ -114,8 +113,8 @@ export default function ComparisonTab() {
               <button key={id} onClick={() => setSubTab(id)} style={{
                 fontFamily: F.body, fontSize: 11, padding: '6px 16px', borderRadius: 4,
                 border: 'none', cursor: 'pointer',
-                background: subTab === id ? C.amberDim : 'transparent',
-                color: subTab === id ? C.amber : C.textMuted,
+                background: subTab === id ? C.amber : 'transparent',
+                color: subTab === id ? '#ffffff' : C.textMuted,
                 transition: 'all 0.2s',
               }}>
                 {lbl}
@@ -131,7 +130,7 @@ export default function ComparisonTab() {
                 borderRadius: 6, padding: '9px 14px',
                 fontFamily: F.body, fontSize: 11, color: col,
               }}>
-                📄 {name}
+                {name}
               </div>
             ))}
           </div>
@@ -173,7 +172,6 @@ export default function ComparisonTab() {
                 <div style={{ textAlign: 'center', minWidth: 80 }}>
                   <div style={{
                     fontFamily: F.display, fontSize: 44, color: C.purple,
-                    textShadow: `0 0 24px ${C.purple}88`,
                   }}>
                     {comparison.overlapPercent}%
                   </div>
@@ -200,7 +198,7 @@ export default function ComparisonTab() {
                   borderRadius: 8, padding: '14px 18px',
                 }}>
                   <div style={{ fontFamily: F.label, fontSize: 13, color: C.purple, marginBottom: 12 }}>
-                    🟣 Shared Concepts
+                    Shared concepts
                   </div>
                   {comparison.shared.map(item => (
                     <div key={item.word} style={{
@@ -225,8 +223,8 @@ export default function ComparisonTab() {
               {/* only-in-each */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 {[
-                  [`🔵 ${nameA} Only`, comparison.onlyA, C.blue],
-                  [`🔴 ${nameB} Only`, comparison.onlyB, C.red],
+                  [`Only in ${nameA}`, comparison.onlyA, C.blue],
+                  [`Only in ${nameB}`, comparison.onlyB, C.red],
                 ].map(([title, items, col]) => (
                   <div key={title} style={{
                     background: C.surface, border: `1px solid ${C.border}`,
