@@ -23,7 +23,7 @@ function EmptyState() {
         Enter text above to begin analysis
       </div>
       <div style={{ fontFamily: F.body, fontSize: 11, color: C.textDim, textAlign: 'center', maxWidth: 360 }}>
-        Field will compute Energy, Symbolic Coherence, Connection², and Impact in real time.
+        Field will compute Energy, Symbolic Coherence, Relational Impedance (c²), and Impact in real time.
       </div>
     </div>
   )
@@ -117,7 +117,7 @@ export default function AnalysisTab() {
                 <span style={{ fontFamily: F.body, fontSize: 11, color: m.colour, minWidth: 22 }}>{m.symbol}</span>
                 <MiniBar value={result[m.id].value} colour={m.colour} />
                 <span style={{ fontFamily: F.body, fontSize: 11, color: C.textMuted, minWidth: 28, textAlign: 'right' }}>
-                  {result[m.id].value.toFixed(2)}
+                  {(result[m.id].display ?? result[m.id].value).toFixed(2)}
                 </span>
               </div>
             ))}
