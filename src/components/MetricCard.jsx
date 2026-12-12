@@ -5,6 +5,7 @@ import { Arc } from './Primitives.jsx'
 export default function MetricCard({ symbol, label, colour, result, index = 0 }) {
   const [open, setOpen] = useState(false)
   const { value, breakdown } = result
+  const shown = result.display ?? value
 
   return (
     <div style={{
@@ -26,7 +27,7 @@ export default function MetricCard({ symbol, label, colour, result, index = 0 })
               textShadow: `0 0 14px ${colour}66`,
               transition: 'text-shadow 0.3s',
             }}>
-              {value.toFixed(2)}
+              {shown.toFixed(2)}
             </div>
             <div style={{ fontFamily: F.label, fontSize: 12, color: C.textMuted, marginTop: 3 }}>
               {symbol}  ·  {label}

@@ -424,63 +424,102 @@ function calcCoherence(words, turns, speakerTokens) {
   }
 }
 
-// ── Connection² (c²) ─────────────────────────────────────────────────────────
-function calcConnection(words, turns) {
+// ── Relational impedance (c²) ───────────────────────────────────────────────
+// Aligned to I = (E · s) / c² v2 and Eve11-ClimateMemory: c² is relational
+// impedance, the cost of transmission across difference. Lower is better,
+// which is why it divides. Mirrors ClimateMemory's connection_cost:
+//   c² = 1 − (0.5 × lineage_fidelity + 0.3 × trust_channel + 0.2 × (1 − contradiction_rate))
+// read for a conversation as:
+//   lineage fidelity → uptake: does a turn carry forward what the previous speakers said?
+//   trust channel    → clarity: absence of misread markers
+//   contradiction    → unanswered questions: a question the next speaker doesn't take up
+const REPAIR_MARKERS = [
+  // field-dashboard's list, plus the Mnemonic Deliberation Dashboard's
+  ...MISREAD_MARKERS,
+  "that's not what i said","you've misunderstood","misinterpret","that's incorrect",
+  "lost me","talking past each other",
+]
+const C2_FLOOR = 0.05
+
+function contentWords(text, speakerTokens) {
+  // transcription annotations like [inaudible] are not speech
+  return new Set(tokenise(text.replace(/\[[^\]]*\]/g, ' ')).filter(w => isMeaningful(w, speakerTokens)))
+}
+function shares(a, b) { for (const w of a) if (b.has(w)) return true; return false }
+
+function calcConnection(words, turns, speakerTokens = new Set()) {
+  const sets = turns.map(t => contentWords(t.text, speakerTokens))
+
+  // uptake: each change of speaker that picks up a content word from the last two turns
+  let handovers = 0, takenUp = 0
+  for (let i = 1; i < turns.length; i++) {
+    if (turns[i].speaker === turns[i - 1].speaker && turns[i].speaker !== 'Unknown') continue
+    handovers++
+    const prior = new Set([...sets[i - 1], ...(i > 1 ? sets[i - 2] : [])])
+    if (shares(sets[i], prior)) takenUp++
+  }
+  const uptake = handovers > 0 ? takenUp / handovers : 1
+
+  // clarity: misread / repair markers per 1,000 words (same scale as before)
   const fullText = words.join(' ')
-  const misreadsFound = MISREAD_MARKERS.filter(m => fullText.includes(m))
-  const misreadRate = (misreadsFound.length / Math.max(words.length, 1)) * 1000
+  const lower = turns.map(t => t.text.toLowerCase().replace(/[‘’]/g, "'")).join(' ')
+  const misreads = REPAIR_MARKERS.filter(m => lower.includes(m) || fullText.includes(m))
+  const misreadRate = (misreads.length / Math.max(words.length, 1)) * 1000
   const clarity = Math.max(1 - misreadRate * 0.1, 0)
 
-  const questionCount = turns.filter(t => t.text.trim().endsWith('?')).length
-  const questionRatio = questionCount / Math.max(turns.length, 1)
-  const velocity = Math.max(1 - questionRatio, 0)
-  const c = 0.5 * clarity + 0.5 * velocity
+  // unanswered questions: a question is only friction if nobody takes it up
+  let questions = 0, unanswered = 0
+  for (let i = 0; i < turns.length - 1; i++) {
+    if (!turns[i].text.trim().endsWith('?')) continue
+    questions++
+    if (!shares(sets[i + 1], sets[i])) unanswered++
+  }
+  const unansweredRate = questions > 0 ? unanswered / questions : 0
+
+  const conductance = 0.5 * uptake + 0.3 * clarity + 0.2 * (1 - unansweredRate)
+  const c2 = Math.max(1 - conductance, C2_FLOOR)
 
   return {
-    value: Math.min(c, 1),
+    value: Math.min(c2, 1),
     breakdown: {
-      summary: 'Clarity and velocity analysis',
+      summary: 'Relational impedance: the cost of meaning crossing between speakers (lower is better)',
       steps: [
-        {
-          label: 'Misread Rate',
-          detail: misreadsFound.length > 0
-            ? `${misreadsFound.length} marker${misreadsFound.length > 1 ? 's' : ''} found  →  rate: ${misreadRate.toFixed(2)} per 1,000 tokens  →  clarity: ${clarity.toFixed(2)}`
-            : `0 misread markers found  →  clarity: 1.00`,
-        },
-        {
-          label: 'Question Velocity',
-          detail: `${questionCount} questions / ${turns.length} turns  →  ratio: ${questionRatio.toFixed(3)}  →  velocity: ${velocity.toFixed(3)}`,
-        },
+        { label: 'Uptake (lineage fidelity)', detail: `${takenUp} of ${handovers} handovers carry a word forward  →  ${uptake.toFixed(2)}` },
+        { label: 'Clarity (trust channel)', detail: misreads.length
+            ? `${misreads.length} marker${misreads.length > 1 ? 's' : ''}: ${misreads.slice(0, 3).join(', ')}  →  ${clarity.toFixed(2)}`
+            : `No misread markers  →  1.00` },
+        { label: 'Unanswered questions (contradiction)', detail: `${unanswered} of ${questions} questions not taken up  →  ${unansweredRate.toFixed(2)}` },
       ],
-      formula: 'c = (0.5 × clarity) + (0.5 × velocity)',
-      calculation: `c = (0.5 × ${clarity.toFixed(2)}) + (0.5 × ${velocity.toFixed(3)}) = ${c.toFixed(2)}`,
+      formula: 'c² = 1 − (0.5 × uptake + 0.3 × clarity + 0.2 × (1 − unanswered))',
+      calculation: `c² = 1 − (0.5 × ${uptake.toFixed(2)} + 0.3 × ${clarity.toFixed(2)} + 0.2 × ${(1 - unansweredRate).toFixed(2)}) = ${c2.toFixed(2)}${c2 === C2_FLOOR ? ' (floor)' : ''}`,
     },
   }
 }
 
 // ── Impact (I) ────────────────────────────────────────────────────────────────
-function calcImpact(E, s, c) {
-  const cSq = Math.max(c * c, 0.001)
-  const I = (E * s) / cSq
-  const interp = I >= 0.75
+// I is no longer capped at 1: with c² as impedance it can exceed 1, as in
+// ClimateMemory's ledger. The gauge shows I / (1 + I) so it stays on a 0–1 arc.
+function calcImpact(E, s, c2) {
+  const I = (E * s) / Math.max(c2, C2_FLOOR)
+  const interp = I >= 1.0
     ? 'High Impact — strong relational residue'
     : I >= 0.5
     ? 'Coherent Impact — meaningful residue with solid foundations'
-    : I >= 0.3
+    : I >= 0.25
     ? 'Moderate Impact — present but diffuse'
     : 'Low Impact — signal is weak or obscured'
-
   return {
-    value: Math.min(I, 1),
+    value: I / (1 + I),   // gauge position
+    display: I,           // the number shown
     breakdown: {
-      summary: 'Derived from E, s, and c²',
+      summary: 'Derived from E, s, and c² (impedance)',
       steps: [
-        { label: 'E (Energy)',        detail: E.toFixed(2) },
-        { label: 's (Coherence)',     detail: s.toFixed(2) },
-        { label: 'c² (Connection²)', detail: (c * c).toFixed(2) },
+        { label: 'E (Energy)', detail: E.toFixed(2) },
+        { label: 's (Coherence)', detail: s.toFixed(2) },
+        { label: 'c² (Impedance)', detail: c2.toFixed(2) },
       ],
       formula: 'I = (E · s) / c²',
-      calculation: `I = (${E.toFixed(2)} × ${s.toFixed(2)}) / ${cSq.toFixed(3)} = ${I.toFixed(2)}`,
+      calculation: `I = (${E.toFixed(2)} × ${s.toFixed(2)}) / ${c2.toFixed(2)} = ${I.toFixed(2)}`,
       note: interp,
     },
   }
@@ -496,7 +535,7 @@ export function analyse(text) {
 
   const energy     = calcEnergy(words, turns)
   const coherence  = calcCoherence(words, turns, speakerTokens)
-  const connection = calcConnection(words, turns)
+  const connection = calcConnection(words, turns, speakerTokens)
   const impact     = calcImpact(energy.value, coherence.value, connection.value)
 
   const speakers = [...new Set(turns.map(t => t.speaker))]

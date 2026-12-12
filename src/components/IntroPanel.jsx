@@ -18,17 +18,17 @@ const METRICS_EXPLAINED = [
   },
   {
     symbol: 'c²',
-    name: 'Connection²',
+    name: 'Relational Impedance',
     colour: C.purple,
-    tagline: 'Is the signal landing clearly?',
-    desc: 'Detects friction — misread markers, clarification requests, excessive questioning — and measures how smoothly meaning is passing between speakers. Squared because poor connection degrades everything else exponentially.',
+    tagline: 'What does it cost for meaning to cross?',
+    desc: 'The cost of transmission across difference. Measures whether each speaker takes up what came before, whether there are signs of misreading, and whether questions are answered or left hanging. Lower is better: deep, stable connection is low c², which is why it divides.',
   },
   {
     symbol: 'I',
     name: 'Impact',
     colour: C.amber,
     tagline: 'What will remain after the conversation ends?',
-    desc: 'The derived score. High-energy, coherent exchanges that connect well leave meaningful residue. Calculated as (E × s) / c² — connection quality acts as the denominator because even brilliant content loses its effect if it doesn\'t land.',
+    desc: 'The derived score. High-energy, coherent exchanges that connect well leave meaningful residue. Calculated as (E × s) / c² — impedance is the denominator, so the same energy and coherence leave more residue when meaning crosses easily. Impact can exceed 1; the gauge shows I / (1 + I).',
   },
 ]
 

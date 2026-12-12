@@ -5,7 +5,7 @@ import TextInput from './TextInput.jsx'
 import NetworkGraph from './NetworkGraph.jsx'
 import { MiniBar } from './Primitives.jsx'
 
-function MetricRow({ metric, valueA, valueB, labelA, labelB }) {
+function MetricRow({ metric, valueA, valueB, shownA, shownB, labelA, labelB }) {
   return (
     <div style={{
       background: C.surface, border: `1px solid ${C.border}`,
@@ -16,7 +16,7 @@ function MetricRow({ metric, valueA, valueB, labelA, labelB }) {
           {metric.symbol}  {metric.label}
         </span>
         <div style={{ display: 'flex', gap: 20 }}>
-          {[[labelA, valueA, C.blue], [labelB, valueB, C.red]].map(([lbl, v, col]) => (
+          {[[labelA, shownA ?? valueA, C.blue], [labelB, shownB ?? valueB, C.red]].map(([lbl, v, col]) => (
             <div key={lbl} style={{ textAlign: 'center' }}>
               <div style={{
                 fontFamily: F.display, fontSize: 22, color: col,
@@ -144,6 +144,8 @@ export default function ComparisonTab() {
                   key={m.id} metric={m}
                   valueA={resultsA[m.id].value}
                   valueB={resultsB[m.id].value}
+                  shownA={resultsA[m.id].display}
+                  shownB={resultsB[m.id].display}
                   labelA={nameA} labelB={nameB}
                 />
               ))}

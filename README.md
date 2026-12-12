@@ -12,12 +12,12 @@ Field is an open-source analysis tool that takes any text — a conversation tra
 |--------|--------|----------|
 | **E** | Energy | Who is speaking, and how much? |
 | **s** | Symbolic Coherence | Is the language doing real work? |
-| **c²** | Connection² | Is the signal landing clearly? |
+| **c²** | Relational impedance | What does it cost for meaning to cross? (lower is better) |
 | **I** | Impact | What will remain after the conversation ends? |
 
 **Impact** is derived: `I = (E × s) / c²`
 
-Connection is squared because poor connection degrades everything else exponentially — even brilliant, coherent content loses its effect if it doesn't land.
+c² is relational impedance, the cost of transmission across difference, as defined in *I = (E · s) / c²* v2 ([DOI 10.5281/zenodo.15763633](https://doi.org/10.5281/zenodo.15763633)) and used in [Eve11-ClimateMemory](https://github.com/TheNovacene/Eve11-ClimateMemory). Deep, stable connection is low c², which is why it divides. Impact is not capped at 1.
 
 ---
 

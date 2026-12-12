@@ -34,6 +34,6 @@ export const F = {
 export const METRIC_DEFS = [
   { id: 'energy',     symbol: 'E',  label: 'Energy',           colour: C.amber,  dimColour: C.amberDim  },
   { id: 'coherence',  symbol: 's',  label: 'Symbolic Coherence', colour: C.cyan,   dimColour: C.cyanDim   },
-  { id: 'connection', symbol: 'c²', label: 'Connection²',       colour: C.purple, dimColour: C.purpleDim },
+  { id: 'connection', symbol: 'c²', label: 'Impedance',         colour: C.purple, dimColour: C.purpleDim },
   { id: 'impact',     symbol: 'I',  label: 'Impact',            colour: C.amber,  dimColour: C.amberDim  },
 ]
