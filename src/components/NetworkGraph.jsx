@@ -231,7 +231,7 @@ export default function NetworkGraph({ comparison, textA = '', textB = '', label
         </div>
         {[[`${labelA} only`, C.blue], [`${labelB} only`, C.red], ['Both', C.purple]].map(([lbl, col]) => (
           <div key={lbl} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-            <div style={{ width: 7, height: 7, borderRadius: '50%', background: col, boxShadow: `0 0 5px ${col}` }} />
+            <div style={{ width: 7, height: 7, borderRadius: '50%', background: col, boxShadow: 'none' }} />
             <span style={{ fontFamily: F.body, fontSize: 9, color: C.textMuted }}>{lbl}</span>
           </div>
         ))}

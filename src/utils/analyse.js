@@ -481,6 +481,7 @@ function calcConnection(words, turns, speakerTokens = new Set()) {
 
   return {
     value: Math.min(c2, 1),
+    parts: { handovers, takenUp, uptake, misreadMarkers: misreads.length, clarity, questions, unanswered, unansweredRate },
     breakdown: {
       summary: 'Relational impedance: the cost of meaning crossing between speakers (lower is better)',
       steps: [

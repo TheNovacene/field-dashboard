@@ -10,7 +10,6 @@ export const Arc = ({ value, colour, size = 80 }) => {
       <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={colour} strokeWidth={5}
         strokeDasharray={`${dash} ${circ}`} strokeLinecap="round"
         style={{
-          filter: `drop-shadow(0 0 5px ${colour})`,
           transition: 'stroke-dasharray 0.9s cubic-bezier(.4,0,.2,1)',
         }}
       />
@@ -22,7 +21,7 @@ export const MiniBar = ({ value, colour }) => (
   <div style={{ height: 4, background: C.border, borderRadius: 2, overflow: 'hidden', flex: 1 }}>
     <div style={{
       width: `${Math.min(value, 1) * 100}%`, height: '100%', background: colour,
-      borderRadius: 2, boxShadow: `0 0 6px ${colour}`,
+      borderRadius: 2, boxShadow: 'none',
       transition: 'width 0.9s cubic-bezier(.4,0,.2,1)',
     }} />
   </div>

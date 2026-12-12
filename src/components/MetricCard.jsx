@@ -14,7 +14,7 @@ export default function MetricCard({ symbol, label, colour, result, index = 0 })
       borderRadius: 8,
       padding: '18px 20px',
       transition: 'border-color 0.3s, box-shadow 0.3s',
-      boxShadow: open ? `0 0 24px ${colour}14` : 'none',
+      boxShadow: 'none',
       animation: `fadeUp 0.5s ease ${index * 0.07}s both`,
     }}>
       {/* header */}
@@ -24,7 +24,6 @@ export default function MetricCard({ symbol, label, colour, result, index = 0 })
           <div>
             <div style={{
               fontFamily: F.display, fontSize: 26, color: colour, lineHeight: 1,
-              textShadow: `0 0 14px ${colour}66`,
               transition: 'text-shadow 0.3s',
             }}>
               {shown.toFixed(2)}

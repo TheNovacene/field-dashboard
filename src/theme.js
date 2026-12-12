@@ -1,39 +1,41 @@
-// ── Design tokens ────────────────────────────────────────────────────────────
+// ── Design tokens: the Novacene family palette ─────────────────────────────
+// Paper, ink and line match learning5d and the other family sites. The four
+// metric colours are the family strand accents.
 
 export const C = {
-  bg:           '#0a0c10',
-  surface:      '#111418',
-  surfaceHover: '#171b22',
-  border:       '#1e2530',
-  borderLight:  '#2a3444',
+  bg:           '#faf8f3',   // paper
+  surface:      '#ffffff',
+  surfaceHover: '#f4f1ea',
+  border:       '#e7e2d7',   // line
+  borderLight:  '#d9d2c3',
 
-  amber:        '#d4963a',
-  amberDim:     '#8c621f',
-  amberGlow:    'rgba(212,150,58,0.12)',
+  amber:        '#8a4fbe',   // primary accent (frameworks)
+  amberDim:     '#6d3a9c',
+  amberGlow:    '#f0e7f8',
 
-  cyan:         '#4fb8c4',
-  cyanDim:      '#2a7a84',
+  cyan:         '#1f8a70',   // press
+  cyanDim:      '#16634f',
 
-  purple:       '#9b6fc4',
-  purpleDim:    '#5c3d7a',
+  purple:       '#9d3272',   // glyphonics
+  purpleDim:    '#6e2350',
 
-  red:          '#c46f6f',
-  blue:         '#5b8fd4',
+  red:          '#b5483a',
+  blue:         '#2e5fc8',   // schools
 
-  text:         '#c8d4e0',
-  textMuted:    '#5a6a7e',
-  textDim:      '#3a4a5e',
+  text:         '#1d1a2e',   // ink
+  textMuted:    '#5d5870',
+  textDim:      '#8c8799',
 }
 
 export const F = {
-  display: "'Playfair Display', Georgia, serif",
-  body:    "'DM Mono', 'Courier New', monospace",
-  label:   "'Crimson Text', Georgia, serif",
+  display: "'Fraunces', Georgia, serif",
+  body:    "'Inter', system-ui, sans-serif",
+  label:   "'Inter', system-ui, sans-serif",
 }
 
 export const METRIC_DEFS = [
-  { id: 'energy',     symbol: 'E',  label: 'Energy',           colour: C.amber,  dimColour: C.amberDim  },
-  { id: 'coherence',  symbol: 's',  label: 'Symbolic Coherence', colour: C.cyan,   dimColour: C.cyanDim   },
-  { id: 'connection', symbol: 'c²', label: 'Impedance',         colour: C.purple, dimColour: C.purpleDim },
-  { id: 'impact',     symbol: 'I',  label: 'Impact',            colour: C.amber,  dimColour: C.amberDim  },
+  { id: 'energy',     symbol: 'E',  label: 'Energy',               colour: C.blue,   dimColour: C.blue      },
+  { id: 'coherence',  symbol: 's',  label: 'Symbolic coherence',   colour: C.cyan,   dimColour: C.cyanDim   },
+  { id: 'connection', symbol: 'c²', label: 'Relational impedance', colour: C.purple, dimColour: C.purpleDim },
+  { id: 'impact',     symbol: 'I',  label: 'Impact',               colour: C.amber,  dimColour: C.amberDim  },
 ]
